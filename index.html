@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bolt widget demo – City of Sanford (mock host page)</title>
+    <link rel="stylesheet" href="/demo.css" />
+  </head>
+  <body class="navy" data-bolt-jurisdiction="sanford">
+    <header>
+      <div class="wrap top">
+        <div class="logo">CITY OF SANFORD <small>FLORIDA · DEMO HOST PAGE</small></div>
+        <a href="/maple-ridge.html" style="font-family: system-ui; font-size: 14px">See the Maple Ridge theme →</a>
+      </div>
+      <nav><ul class="wrap"><li>Residents</li><li>Business</li><li>Government</li><li>Departments</li><li>How Do I…</li></ul></nav>
+    </header>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Welcome to Sanford</h1>
+        <p>A mock of a city homepage, used to show the Bolt widget on a busy, navy-and-red site.</p>
+      </div>
+    </section>
+    <main class="wrap">
+      <div class="grid">
+        <div class="card"><h3>Building permits</h3><p>Apply, pay and track permits online.</p></div>
+        <div class="card"><h3>Business tax receipts</h3><p>Every business in city limits needs a BTR.</p></div>
+        <div class="card"><h3>Fire prevention</h3><p>Inspections, plan review and safety.</p></div>
+        <div class="card"><h3>Planning &amp; zoning</h3><p>Zoning map, land development code.</p></div>
+      </div>
+      <div class="tips">
+        <h2>Try the widget (mock data)</h2>
+        <ul>
+          <li>Core flow: pick <b>I want to open a business</b>, then <b>Retail shop</b> (5 steps, 12 sources).</li>
+          <li>Short answers: <code>fence</code>, <code>fire inspection</code>, <code>zoning</code>.</li>
+          <li>Edge cases: <code>error</code>, <code>busy</code>, <code>weather</code> (out of scope), <code>dog licence</code> (not found), go offline in DevTools.</li>
+          <li>Keyboard: Tab to the launcher, Enter to open, Esc to minimise.</li>
+        </ul>
+      </div>
+    </main>
+    <footer><div class="wrap">Demo page. Answers, phone numbers and source details are mock data.</div></footer>
+    <div class="search-all">Search All ▸</div>
+    <script type="module" src="/src/embed.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bolt widget demo – Town of Maple Ridge (made-up jurisdiction)</title>
+    <link rel="stylesheet" href="/demo.css" />
+  </head>
+  <body class="pale" data-bolt-jurisdiction="mapleridge">
+    <header>
+      <div class="wrap">
+        <div class="logo">Town of Maple Ridge</div>
+        <nav><ul><li>Services</li><li>Permits</li><li>Council</li><li>Contact</li><li><a href="/">← Sanford theme</a></li></ul></nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <h1>Town services, simply.</h1>
+        <p>A made-up jurisdiction on a pale, low-colour site. Same widget, different settings: name, prompts, placeholder, disclaimer, contacts, nudge, position and accent colour.</p>
+      </section>
+      <div class="grid">
+        <div class="card"><h3>Permits</h3><p>Fences, sheds and renovations.</p></div>
+        <div class="card"><h3>Business</h3><p>Licences and tax receipts.</p></div>
+        <div class="card"><h3>Zoning</h3><p>Find your property's zone.</p></div>
+      </div>
+      <div class="tips">
+        <h2>Theming sample</h2>
+        <ul><li>Settings live in <code>src/config.ts</code> under <code>mapleridge</code>.</li><li>Accent colour <code>#0F6B5C</code> replaces Sanford purple; everything else is shared.</li></ul>
+      </div>
+    </main>
+    <footer><div class="wrap">Demo page. Mock data.</div></footer>
+    <script type="module" src="/src/embed.tsx"></script>
+  </body>
+</html>
