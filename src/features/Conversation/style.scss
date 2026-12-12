@@ -1,0 +1,41 @@
+.messages {
+  position: relative; // offsetTop of rows is measured against this
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 14px 10px;
+  background: var(--surface-2);
+
+  .large & {
+    padding: 16px 13px 10px;
+    background: var(--surface);
+  }
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &.large {
+    max-width: 660px;
+    margin: 0 auto;
+    gap: 14px;
+  }
+}
+
+.composer-dock {
+  padding: 12px 12px 0;
+  border-top: 1px solid var(--line);
+
+  &.large {
+    padding: 10px 13px 0;
+    border-top: 0;
+
+    .composer-wrap {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+  }
+}

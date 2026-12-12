@@ -1,0 +1,89 @@
+.sources {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.sources-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 2px;
+
+  .mobile & {
+    min-height: 44px;
+  }
+  font-weight: 600;
+  color: var(--accent-ink);
+
+  .flip {
+    rotate: 180deg;
+  }
+}
+
+.source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: background 0.3s, border-color 0.3s;
+
+  // highlighted card: thicker edge + background, not colour alone
+  &.flash {
+    background: var(--lavender);
+    border-color: var(--accent);
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+}
+
+.source-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.source-n {
+  flex: none;
+  min-width: 22px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: var(--lavender-2);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.source-title {
+  flex: 1;
+  font-weight: 600;
+
+  .mobile & {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.badge {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.source-excerpt {
+  font-size: 13px;
+}

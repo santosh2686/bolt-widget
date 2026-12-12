@@ -1,0 +1,112 @@
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .large & {
+    gap: 14px;
+  }
+}
+
+// streaming cursor
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s steps(2) infinite;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .large & {
+    gap: 10px;
+  }
+}
+
+.step {
+  display: flex;
+  gap: 10px;
+}
+
+.step-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--lavender);
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.step-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--muted);
+}
+
+.step-title {
+  color: var(--ink);
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 2px;
+
+  li {
+    position: relative;
+    padding-left: 14px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--edge);
+    }
+  }
+}
+
+// Helpful links + contact: stacked in the small panel, side by side in the large one
+.refs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &.large {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+
+    > .contact {
+      margin-top: 26px; // lines up with the link list, under the "Helpful links" label
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    display: none;
+  }
+}

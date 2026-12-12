@@ -1,0 +1,84 @@
+.icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 8px;
+
+  &--ghost {
+    width: 44px;
+    height: 44px;
+    color: var(--accent);
+
+    &:hover {
+      background: var(--lavender);
+    }
+
+    &.is-on {
+      color: var(--accent-ink);
+      background: var(--lavender-2);
+    }
+  }
+
+  &--subtle {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    color: var(--muted);
+
+    .mobile & {
+      height: 44px;
+      min-width: 44px;
+    }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    &:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    &.is-on {
+      /* pressed: filled background + visible edge, not colour alone */
+      background: var(--lavender-2);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+  }
+
+  &--primary,
+  &--inverse {
+    width: 40px;
+    height: 40px;
+
+    .mobile & {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  /* Disabled (e.g. empty composer) keeps the Figma look: lime with an ink arrow. */
+  &--primary {
+    background: var(--action);
+    color: var(--ink);
+
+    &:hover:not(:disabled) {
+      background: var(--action-hover);
+    }
+  }
+
+  &--inverse {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  &__label {
+    font-size: 12px;
+    font-weight: 600;
+  }
+}

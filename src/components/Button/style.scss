@@ -1,0 +1,72 @@
+.btn {
+  font-weight: 600;
+
+  &--primary,
+  &--secondary,
+  &--danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  // Figma "New chat": lime, 8px radius, 44px tall
+  &--primary {
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--action);
+    color: var(--ink);
+    line-height: 20px;
+
+    .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      background: var(--action-hover);
+    }
+  }
+
+  &--secondary,
+  &--danger {
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+  }
+
+  &--secondary:hover {
+    background: var(--surface-2);
+  }
+
+  &--danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  &--sm {
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+
+  &--block {
+    flex: none;
+    width: 100%;
+  }
+
+  &--link {
+    padding: 4px 0;
+
+    .mobile & {
+      min-height: 44px;
+    }
+
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}

@@ -1,0 +1,33 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 65px;
+  padding: 10px 8px 10px 14px;
+  border-bottom: 1px solid var(--line);
+
+  // Chats view: the back button sits at the edge
+  &:has(> .icon-btn:first-child) {
+    gap: 4px;
+    padding-left: 8px;
+  }
+
+  .large & {
+    padding: 10px 10px 10px 24px;
+  }
+
+  &.bare {
+    border-bottom-color: transparent;
+  }
+
+  > .brand,
+  > .chat-title {
+    flex: 1;
+  }
+}
+
+.head-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}

@@ -1,0 +1,410 @@
+// "My version" motion: everything here applies only to the custom theme, and only when the visitor allows motion.
+// The Figma version keeps the motion in the component styles (panel open/close, nudge pop, working pulse, caret).
+// Entrance animations inside the conversation use `.live`, set by Message only for messages that just arrived.
+
+$spring: cubic-bezier(0.34, 1.56, 0.64, 1); // a little overshoot, for arrivals
+$out: cubic-bezier(0.2, 0.8, 0.2, 1);
+$in: cubic-bezier(0.4, 0, 1, 1);
+
+// Delay the nth child (up to 8) by $step, for a staggered entrance.
+@mixin stagger($step: 45ms, $start: 0ms) {
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: $start + $step * ($i - 1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bolt.theme-custom {
+    // Launcher: springs in, lifts on hover, squashes on press, and sends out a soft ripple now and then.
+    .launcher {
+      animation: m-launcher 0.5s $spring both;
+      transition: transform 0.35s $spring, background 0.2s, box-shadow 0.2s;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        opacity: 0; // invisible between ripples and when animations are paused
+        pointer-events: none;
+        animation: m-ripple 4s 1.2s ease-out infinite;
+      }
+
+      &:hover {
+        transform: translateY(-3px) scale(1.05);
+      }
+
+      &:active {
+        transform: scale(0.92);
+        transition-duration: 0.1s;
+      }
+
+      .icon {
+        transition: transform 0.4s $spring;
+      }
+
+      &:hover .icon {
+        transform: rotate(-12deg) scale(1.08);
+      }
+    }
+
+    .nudge {
+      transform-origin: bottom right;
+      animation: m-nudge 0.5s $spring both;
+    }
+
+    .unread {
+      animation: m-pop 0.4s $spring both;
+    }
+
+    // Panel: the small one grows out of the launcher corner, the large one zooms in, the phone one slides up.
+    .panel {
+      &.small {
+        animation: m-small-in 0.45s $spring both;
+
+        &.leaving {
+          animation: m-small-out 0.22s $in forwards;
+        }
+      }
+
+      &.large {
+        animation: m-large-in 0.38s $spring both;
+
+        &.leaving {
+          animation: m-large-out 0.2s $in forwards;
+        }
+      }
+
+      &.mobile {
+        animation: m-sheet-in 0.4s $out both;
+
+        &.leaving {
+          animation: m-sheet-out 0.24s $in forwards;
+        }
+      }
+    }
+
+    .backdrop {
+      animation: fade 0.3s;
+
+      &.leaving {
+        animation: fade-out 0.2s $in forwards;
+      }
+    }
+
+    // Views: Chats slides in from the right; the chat fades back in.
+    .history-view {
+      animation: m-from-right 0.32s $out both;
+    }
+
+    .messages {
+      animation: fade 0.25s both;
+    }
+
+    .hrow {
+      animation: m-up 0.32s $out both;
+    }
+
+    .history li {
+      @include stagger(40ms, 60ms);
+
+      > .hrow {
+        animation-delay: inherit;
+      }
+    }
+
+    // Welcome: greeting rises, starter cards follow one by one.
+    .greeting-wrap {
+      animation: m-up 0.4s $out both;
+    }
+
+    .starters li {
+      animation: m-up 0.4s $spring both;
+      @include stagger(55ms, 120ms);
+    }
+
+    .starter {
+      transition: transform 0.3s $spring, border-color 0.15s, background 0.15s, box-shadow 0.2s;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+      }
+
+      &:active {
+        transform: scale(0.97);
+      }
+    }
+
+    // Any chip or button: a springy press.
+    .chip,
+    .btn {
+      transition: transform 0.3s $spring, background 0.15s, border-color 0.15s, color 0.15s;
+
+      &:not(:disabled):active {
+        transform: scale(0.95);
+        transition-duration: 0.08s;
+      }
+    }
+
+    .chip.is-selected {
+      animation: m-pop 0.4s $spring;
+    }
+
+    // Conversation: the question pops up from the composer; Bolt's reply rises.
+    .row.live.user .bubble {
+      transform-origin: bottom right;
+      animation: m-bubble 0.4s $spring both;
+    }
+
+    .row.live .working {
+      animation: m-up 0.35s $out both;
+    }
+
+    .working {
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    // A light sweep across the Bolt mark while working, and placeholder lines that shimmer.
+    .working-icon {
+      position: relative;
+      animation: m-spin-pulse 1.6s ease-in-out infinite;
+    }
+
+    .skeleton {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-basis: 100%;
+      padding: 4px 0 2px;
+
+      i {
+        height: 9px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, var(--lavender) 25%, #fff 50%, var(--lavender) 75%) 0 0 / 200% 100%;
+        animation: m-shimmer 1.4s linear infinite;
+      }
+
+      i:nth-child(1) {
+        width: 92%;
+      }
+
+      i:nth-child(2) {
+        width: 78%;
+        animation-delay: 0.1s;
+      }
+
+      i:nth-child(3) {
+        width: 54%;
+        animation-delay: 0.2s;
+      }
+    }
+
+    // The answer arrives block by block: each block rises as it streams in, step numbers pop.
+    .row.live {
+      .card {
+        animation: m-up 0.4s $out both;
+      }
+
+      .answer-card > *,
+      .step,
+      .card.stack > * {
+        animation: m-up 0.38s $out both;
+      }
+
+      .step-n {
+        animation: m-pop 0.45s $spring 0.08s both;
+      }
+
+      .chips .chip {
+        animation: m-pop 0.35s $spring both;
+        @include stagger(50ms, 80ms);
+      }
+
+      .actions-wrap,
+      .followups {
+        animation: m-up 0.35s $out both;
+      }
+
+      .followups {
+        animation-delay: 0.12s;
+      }
+    }
+
+    // Sources open with a drop, cards following one by one; the chevron turns with a spring.
+    .sources-toggle .icon {
+      transition: transform 0.4s $spring;
+    }
+
+    .source-list {
+      animation: m-drop 0.3s $out both;
+    }
+
+    .source {
+      animation: m-up 0.32s $out both;
+      @include stagger(35ms, 40ms);
+    }
+
+    // Answer actions: the copy check and a pressed thumb pop; the reasons slide down.
+    .actions .is-on .icon {
+      animation: m-thumb 0.5s $spring;
+    }
+
+    .reasons {
+      animation: m-drop 0.3s $out both;
+    }
+
+    // Composer: the send button pops when it becomes ready; the mic ripples while listening.
+    .composer [type='submit']:not(:disabled) {
+      animation: m-pop 0.4s $spring;
+    }
+
+    .mic.is-on {
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        opacity: 0; // invisible between ripples and when animations are paused
+        pointer-events: none;
+        animation: m-ripple 1.4s ease-out infinite;
+      }
+    }
+
+    .field {
+      transition: box-shadow 0.25s $out, border-color 0.2s;
+    }
+  }
+}
+
+@keyframes m-launcher {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-30deg);
+  }
+}
+
+@keyframes m-ripple {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  40%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes m-nudge {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.6);
+  }
+}
+
+@keyframes m-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes m-thumb {
+  40% {
+    transform: scale(1.35) rotate(-14deg);
+  }
+}
+
+@keyframes m-small-in {
+  from {
+    opacity: 0;
+    transform: translate(16px, 24px) scale(0.55);
+  }
+}
+
+@keyframes m-small-out {
+  to {
+    opacity: 0;
+    transform: translate(16px, 24px) scale(0.6);
+  }
+}
+
+@keyframes m-large-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes m-large-out {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes m-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes m-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes m-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes m-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes m-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes m-bubble {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+  }
+}
+
+@keyframes m-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes m-spin-pulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+
+  50% {
+    transform: scale(1.15) rotate(-10deg);
+  }
+}

@@ -1,0 +1,53 @@
+// Headings reset to the body text first, so only the variant decides size and weight.
+.text {
+  font: inherit;
+
+  &--body-strong {
+    font-weight: 500;
+  }
+
+  &--label {
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  &--button {
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  &--caption {
+    font-size: 12px;
+  }
+
+  &--subheading {
+    font: 600 16px/24px var(--display);
+  }
+
+  &--section {
+    font: 600 24px/32px var(--display);
+  }
+
+  &--page-title {
+    font: 600 32px/40px var(--display);
+  }
+
+  &--muted {
+    color: var(--muted);
+  }
+
+  &--accent {
+    color: var(--accent);
+  }
+
+  &--danger {
+    color: var(--danger);
+  }
+
+  &--truncate {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

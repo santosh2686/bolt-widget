@@ -1,0 +1,117 @@
+// Figma 2c (small panel "Chats") and the sidebar list in 3a/3b
+.history {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  // a scroll box clips on every side: leave room for the 4px focus ring without moving the layout
+  margin: -4px;
+  padding: 4px;
+
+  .sidebar & {
+    gap: 10px;
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sidebar & {
+    gap: 10px;
+
+    ul {
+      gap: 2px;
+    }
+  }
+}
+
+.group-label {
+  padding: 8px 4px 0;
+
+  .sidebar & {
+    padding-top: 6px;
+  }
+}
+
+.hrow {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-right: 2px;
+  border-radius: 10px;
+
+  &:hover,
+  &.active {
+    background: var(--lavender);
+  }
+
+  &.active .hrow-main,
+  &.active .hrow-title {
+    color: var(--accent);
+  }
+
+  &.active .hrow-title {
+    font-weight: 600; /* not by colour alone */
+  }
+
+  &.confirm {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 8px;
+    background: #fff4f2;
+    border: 1px solid var(--danger);
+
+    // The question never wraps: in the narrow sidebar the buttons move to a second row, aligned right.
+    > .text {
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+  }
+}
+
+.hrow-main {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 4px 12px;
+  text-align: left;
+  color: var(--muted);
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.hrow-title {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.hrow-del {
+  color: var(--muted);
+}
+
+.empty {
+  padding: 24px 8px;
+  text-align: center;
+}

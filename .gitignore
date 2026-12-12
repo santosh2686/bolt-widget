@@ -1,2 +1,11 @@
 node_modules
 dist
+test-results
+playwright-report
+.superpowers/
+.DS_Store
+*.log
+.env*
+
+# The assignment brief stays local
+*.pdf

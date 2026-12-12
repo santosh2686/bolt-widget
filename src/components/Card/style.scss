@@ -1,0 +1,11 @@
+.card {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+
+  .large & {
+    padding: 18px;
+  }
+}

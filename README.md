@@ -4,17 +4,20 @@ An embeddable AI assistant widget for city and county websites, built from the *
 
 **Demo pages**
 
-- `/` – City of Sanford theme on a busy navy-and-red host page (the launcher sits above the red "Search All" bar)
-- `/maple-ridge.html` – a made-up jurisdiction on a pale, low-colour host page, to prove the per-jurisdiction settings work
+- `/` – City of Sanford on a busy navy-and-red host page. The toggle in the header, beside the logo, switches the widget between the two themes; the GitHub icon links to this repository. The header is sticky, and on phones its nav folds behind a Menu button.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # unit tests (inline formatter + mock routing)
+npm test           # unit tests: Testing Library for every component, plus the parser and mock routing
+npm run test:e2e   # browser tests in Chromium: core flow, edge cases, keyboard, phone/zoom layouts, axe WCAG 2.1 AA scans, screenshots
+npm run test:e2e:update   # after an intended visual change: review the diff in the report, then rewrite the screenshot baselines
 npm run build      # type-check, demo site in dist/, plus dist/bolt.js (single embeddable file)
 ```
+
+First run of the browser tests: `npx playwright install chromium`. They start the dev server on port 5199 themselves. Playwright is pinned to 1.61 because later versions no longer ship a browser for macOS 13. Screenshot baselines (`e2e/visual.spec.ts-snapshots/`) are per OS: regenerate them on the machine or CI image that runs them.
 
 **Deploy:** import the repo into Vercel or Netlify. Build command `npm run build`, output folder `dist`. No settings needed.
 
@@ -25,6 +28,8 @@ npm run build      # type-check, demo site in dist/, plus dist/bolt.js (single e
 ```
 
 The widget mounts inside a **Shadow DOM**, so host-site CSS can't break it and its CSS can't leak out.
+
+Optional: add `data-bolt-theme="custom"` to the same element to use the alternative theme (default `figma`). Changing the attribute later re-themes the open widget. The demo pages have a **Widget theme** switcher in a bar at the top of the page that sets it and remembers the choice.
 
 ## Try these
 
@@ -43,21 +48,60 @@ The widget mounts inside a **Shadow DOM**, so host-site CSS can't break it and i
 
 ```
 src/
-  embed.tsx         mounts the widget in a Shadow DOM, reads data-bolt-jurisdiction
-  config.ts         per-jurisdiction settings (the only things that change between cities)
-  types.ts          Answer structure, API events, messages
-  mockApi.ts        streaming mock API: async generator of ApiEvents (swap for SSE/fetch)
-  mockData.ts       mock answers and sources
-  App.tsx           launcher, nudge, panel sizes, focus handling, send/stop/retry
-  Conversation.tsx  welcome, message list, scroll rules, clarify, notices, end state
-  Answer.tsx        answer blocks, sources, contact card, actions, feedback, follow-ups
-  Composer.tsx      auto-growing input, character limit, voice input, send/stop
-  History.tsx       chats grouped Today / Yesterday / Earlier, search, delete confirm
-  inline.tsx        inline formatting: links, citations, phone, email, bold
-  styles.css        tokens + all styles
+  embed.tsx            mounts the widget in a Shadow DOM, reads data-bolt-jurisdiction and data-bolt-theme
+  demo/                demo host pages only (not in bolt.js): the Widget theme switcher
+  types.ts             Answer structure, API events, messages
+  App/                 the widget shell: launcher, panel sizes, focus trap, send/stop/retry
+  components/          reusable primitives, no widget logic
+    Button/            primary · secondary · danger · link; md · sm
+    Card/              white surface with border, radius and shadow
+    Chip/              choice / follow-up / link chips, ChipGroup
+    ExternalLink/      new-tab link that says so to screen readers
+    Icon/              the icon set (IconName)
+    IconButton/        icon-only button: ghost · subtle · primary · inverse; toggle state
+    Mark/              the Bolt mark, sm · md · lg
+    RichText/          renders inline markup: links, citations, phone, email, bold
+    Text/              Figma text styles as variants, tones, truncation
+    TextField/         labelled input or auto-growing textarea with icon and trailing slot
+    Tile/              tinted icon square
+    Timestamp/         message time
+  features/            widget sections built from the primitives
+    Answer/            answer card: summary, steps, refs, sources, follow-ups
+    AnswerActions/     time, copy, thumbs up/down, "what went wrong"
+    Brand/             mark + "Bolt / <city> assistant"
+    Composer/          message box, character limit, voice input, send/stop
+    ContactCard/       department phone, email, hours
+    Conversation/      welcome or thread, scroll anchoring, docked composer
+    History/           chats grouped by day, search, delete confirm
+    Launcher/          round launcher, nudge bubble, unread dot
+    LinkList/          "Helpful links": chips (small) or rows (large)
+    Message/           one message: user bubble, working, clarify, notices, end, stopped
+    PanelHeader/       title/brand and window controls per panel size
+    Sidebar/           large-panel sidebar: brand, New chat, history
+    Sources/           collapsible source cards, citation highlight
+    Welcome/           greeting and starter prompts
+  hooks/useMedia.ts    media-query state
+  lib/                 logic, no React
+    config.ts          per-jurisdiction settings (the only things that change between cities)
+    mockApi.ts         streaming mock API: async generator of ApiEvents (swap for SSE/fetch)
+    mockData.ts        mock answers and sources
+    store.ts           chat reducer, localStorage persistence, day grouping
+    inline.ts          inline markup parser
+    format.ts          time and phone formatting, the end-chat phrase
+    cx.ts              class-name joiner
+  styles/
+    base.scss          tokens, resets, focus ring, keyframes, reduced motion
+    motion.scss        "My version" motion, scoped to .theme-custom
+    index.scss         imports base, then every component and feature style.scss in cascade order
+  test/                Vitest setup (jsdom, jest-dom matchers) and shared fixtures
+e2e/                   Playwright browser tests (helpers.ts, one spec per area, screenshot baselines)
 ```
 
-React 18 + TypeScript + Vite, with no UI library: about 62 kB gzipped including React. Chat history is kept in `localStorage` per jurisdiction.
+Every component and feature folder holds `index.tsx`, `style.scss` and `<Name>.test.tsx`. Components don't import their own styles: `styles/index.scss` collects them so `embed.tsx` can inject one stylesheet into the shadow root.
+
+Preact (through `preact/compat`, so the code reads as ordinary React) + TypeScript + Vite + Sass, with no UI library: `bolt.js` is about 28 kB gzipped (it was 65 kB on React 18). Vite aliases `react` and `react-dom` to Preact; the types still come from `@types/react`.
+
+The base reset (`h2`–`h4`, `p` and list margins) sits inside `:where(.bolt)`, so it has zero specificity and any single component class can set its own spacing without `!important`. Chat history is kept in `localStorage` per jurisdiction.
 
 ### Answer mapping (response block → component)
 
@@ -80,16 +124,20 @@ Inline markup inside text: `[label](https://…)`, `{tel:407-555-0100}`, `{mail:
 
 | Topic | Decision |
 | --- | --- |
-| Launcher / naming | Purple circle with the bolt mark (Figma). Header "Bolt / *City of Sanford assistant*" |
-| Window controls | Small: Chats, Expand, Minimise, Close. Large: Collapse, Minimise, Close (New chat is in the sidebar). Mobile: Chats, Minimise, Close |
+| Launcher / naming | Purple circle with the lime bolt mark (Figma). Header "Bolt / *City of Sanford assistant*" |
+| Visuals | Colours, type, spacing, radii, shadows and icons follow the Figma "Brand UI" styles. Exceptions: form-field edges use a darker grey than the Figma border so they reach 3:1; all text uses Montserrat (headings included), loaded from Google Fonts into the host page |
+| Themes | **Figma** (default) and **My version**: navy `#204060` with a white bolt, amber primary actions `#FFB020`, cooler neutrals, softer 24px radius, deeper shadows. A theme only overrides tokens in `styles/base.scss`, so every component follows. A jurisdiction's own accent still wins over the theme's. All pairs checked for AA: navy on white 10.7:1, navy on its tint 9.3:1, white bolt on navy 10.7:1, ink on amber 9.8:1, muted text 6.6:1 (5.8:1 on the tint), field edges 3.4:1 |
+| Motion | **Both themes:** the panel animates in and out (it stays on screen until its exit ends, then focus returns to the launcher) and animates between small and large (the box moves from its old size to its new one while the content fades in). **My version** adds the rest, all in `styles/motion.scss`: launcher spring and ripple, springy nudge, panel growing from the launcher corner (zoom for large, slide-up sheet on phones), Chats sliding in, staggered starters, chips and sources, questions popping up, answers rising block by block as they stream, shimmering placeholder lines while Bolt works, popping copy and thumbs, a ready-to-send pop and a listening ripple. Only messages that arrive live animate: reopening, switching views or opening an old chat shows them still. Entrances last at most 500 ms; nothing waits on an animation to take input |
+| Nudge | Shows 1.5 s after each page load while the panel is closed. Opening the widget hides it on that page; its × hides it for the rest of the browser session |
+| Window controls | Small: Chats, Expand, Close, as in the Figma (Esc minimises). Large: Collapse, Minimise, Close; Collapse is added to the Figma set so you can return to the small panel. Mobile: Chats, Minimise, Close |
 | Minimise vs close | **Minimise** hides the panel and keeps the conversation and scroll position; answers keep arriving and the launcher shows a dot. **Close** saves the chat to history and reopens on the welcome screen |
 | Large panel | Centred modal over a dimmed page; focus is trapped inside |
-| Starter prompts | 4 per jurisdiction: 2×2 cards in the small panel, 2×2 tiles under the composer in the large view |
+| Starter prompts | 4 per jurisdiction: a single column of cards in the small panel, 2×2 under the composer in the large view (Figma) |
 | Helpful links vs sources | Kept separate: helpful links are the 1–3 pages to act on; sources are every cited page |
 | Disclaimers | Both, kept compact: a fixed footer line, plus one line per answer naming the department to confirm with |
 | Timestamps | Short time (e.g. 1:29 PM) under user messages and in the answer action row |
-| Accent colour | Allowed: one `accent` per jurisdiction. Lavender tints and dark text are derived from it with `color-mix`. It must pass 4.5:1 with white |
-| Mobile | Full screen at ≤480px, follows the visual viewport so the composer stays above the keyboard, respects safe areas, 44px targets |
+| Accent colour | Allowed: one `accent` per jurisdiction. The tint is derived from it with `color-mix` (Sanford keeps the Figma tint). It must pass 4.5:1 with white and on its tint |
+| Mobile | Full screen at ≤480px wide, and on any window ≤500px tall (a phone in landscape, a laptop at 200% zoom). Follows the visual viewport so the composer stays above the keyboard, respects safe areas, 44px targets (citation markers get an invisible 44px hit area; links inside sentences are the only exception, as WCAG allows) |
 
 ## Layout rules
 
@@ -100,12 +148,13 @@ Inline markup inside text: `[label](https://…)`, `{tel:407-555-0100}`, `{mail:
 
 ## Accessibility (WCAG 2.1 AA)
 
-- **Keyboard:** Tab reaches the launcher; Enter/Space opens it with focus in the composer; Esc minimises and returns focus to the launcher; focus is trapped in the large panel and on mobile; every control has a visible focus ring.
+- **Keyboard:** Tab reaches the launcher; Enter/Space opens it with focus in the composer; Esc minimises and returns focus to the launcher; focus is trapped in the large panel and on mobile; when the pressed control goes away (a starter, chip, Chats, Back, Try again, a deleted chat) focus moves to the composer, the search field or the matching button instead of falling back to the host page (on phones it moves to the panel, so the keyboard doesn't pop up); every control has a visible focus ring.
 - **Screen readers:** every icon button is labelled; a finished answer is announced **once** via a polite live region, not word by word; citations read as "source 3"; step titles are headings; links say "opens in a new tab".
-- **Contrast (checked):** white on purple 7.2:1, dark purple on lavender 7.9:1, ink on lime 14.3:1, grey text 5.4:1, control edges 3.4:1.
-- **Motion:** `prefers-reduced-motion` turns off the panel, pulse, dots and caret animations.
-- **Not by colour alone:** selected chips get a check icon, pressed buttons get a filled background plus an edge, and the highlighted source gets a thick left bar.
+- **Contrast (measured on the rendered buttons):** purple icons and text on white 8.2:1, purple on tint (chips, links, active chat) 7.1:1, citation badge 6.3:1, ink on lime (New chat, Send) 12.9:1, lime bolt on purple 6.0:1, grey on tint 5.5:1, form-field edges 3.4:1.
+- **Checked automatically:** `npm run test:e2e` runs axe-core (WCAG 2.1 A/AA) on every main state in both themes and the phone layout, and checks focus after each action, 44×44 targets at 375 and 320px, and no sideways scroll.
+- **Motion:** `prefers-reduced-motion` turns off every animation in both themes, including the exit and resize animations (the panel then closes and resizes at once).
+- **Not by colour alone:** selected chips get a check icon, pressed buttons get a filled background plus an edge, the active chat is filled and bold, and the highlighted source gets a thick left bar.
 
 ## Mock data
 
-All answers, paths, phone numbers (555) and excerpts are invented for the demo. To connect a real backend, replace `ask()` in `mockApi.ts` with a client that yields the same `ApiEvent`s.
+All answers, paths, phone numbers (555) and excerpts are invented for the demo. To connect a real backend, replace `ask()` in `lib/mockApi.ts` with a client that yields the same `ApiEvent`s.

@@ -1,0 +1,51 @@
+.composer {
+  .mic {
+    width: 40px;
+    height: 40px;
+
+    .mobile & {
+      width: 44px;
+      height: 44px;
+    }
+
+    &.is-on {
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+  }
+}
+
+.composer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+
+  &:empty {
+    padding: 0;
+  }
+}
+
+.count {
+  margin-left: auto;
+
+  &.max {
+    color: var(--danger);
+    font-weight: 600;
+  }
+}
+
+.voice-state {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.voice-denied {
+  color: var(--danger);
+
+  .btn {
+    margin-left: 6px;
+  }
+}

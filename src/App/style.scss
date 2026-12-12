@@ -1,0 +1,98 @@
+// Large panel: dims the page behind it
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(22, 19, 31, 0.45);
+  animation: fade 0.2s;
+
+  &.leaving {
+    animation: fade-out 0.16s ease-in forwards;
+  }
+}
+
+.panel {
+  position: fixed;
+  z-index: 2147483001;
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: open 0.22s var(--ease);
+
+  // Exit: the reverse of the open, shorter. App hides the panel when it ends.
+  &.leaving {
+    animation: close 0.16s ease-in forwards;
+  }
+
+  &:focus-visible {
+    box-shadow: var(--shadow); // focused only so keyboard and screen-reader users stay in the panel; no ring around the whole dialog
+  }
+
+  &.small {
+    bottom: var(--bolt-y);
+    width: 400px;
+    height: min(640px, calc(100vh - var(--bolt-y) - 16px));
+    transform-origin: bottom right;
+
+    .side-right & {
+      right: var(--bolt-x);
+    }
+
+    .side-left & {
+      left: var(--bolt-x);
+      transform-origin: bottom left;
+    }
+  }
+
+  &.large {
+    top: 50%;
+    left: 50%;
+    width: min(960px, calc(100vw - 48px));
+    height: min(740px, calc(100vh - 48px));
+    translate: -50% -50%;
+    animation-name: fade;
+
+    &.leaving {
+      animation-name: fade-out;
+    }
+  }
+
+  &.mobile {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+// Small panel and mobile: the chat list replaces the conversation
+.history-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 10px;
+  background: var(--surface-2);
+}
+
+.disclaimer {
+  padding: 6px 16px 10px;
+  line-height: 16px; // two lines stay compact when the wording wraps
+  text-align: center;
+
+  .mobile & {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}

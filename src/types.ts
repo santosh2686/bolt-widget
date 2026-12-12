@@ -1,4 +1,6 @@
-// Inline text uses a tiny markup, rendered by inline.tsx:
+import type { IconName } from './components/Icon';
+
+// Inline text uses a tiny markup, parsed by lib/inline.ts and rendered by components/RichText:
 //   [label](https://url)   link (opens in a new tab)
 //   {tel:407-555-0100}     tap-to-call phone number
 //   {mail:a@b.gov}         email link
@@ -91,7 +93,7 @@ export interface Jurisdiction {
   placeholder: string;
   nudge: string;
   disclaimer: string;
-  starters: { icon: 'briefcase' | 'home' | 'flame' | 'map' | 'receipt'; label: string }[];
+  starters: { icon: IconName; label: string }[];
   defaultContact: { dept: string; phone: string; email?: string; hours?: string };
   position: 'right' | 'left';
   offset: { x: number; y: number }; // px from the corner, lets the launcher clear host-site elements

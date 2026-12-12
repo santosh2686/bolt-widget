@@ -1,0 +1,15 @@
+.sidebar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 272px;
+  min-height: 0;
+  padding: 16px;
+  background: var(--surface-2);
+  border-right: 1px solid var(--line);
+
+  > .brand {
+    padding-bottom: 6px;
+  }
+}

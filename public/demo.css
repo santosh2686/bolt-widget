@@ -1,46 +1,91 @@
-/* Styles for the demo HOST pages only. The widget never sees these (Shadow DOM). */
+/* Styles for the demo HOST page only. The widget never sees these (Shadow DOM). */
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Georgia, 'Times New Roman', serif; line-height: 1.6; }
+body { margin: 0; font-family: Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
 a { color: inherit; }
-.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-.tips { margin: 32px 0; padding: 20px 24px; border-radius: 8px; font-family: system-ui, sans-serif; font-size: 15px; }
-.tips h2 { margin: 0 0 8px; font-size: 18px; }
+h1, h2, h3, p { margin: 0; }
+
+/* One content column on every page. Rows only set vertical spacing, so every row shares the same left edge. */
+.wrap { width: 100%; max-width: 1100px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+.hero p { max-width: 62ch; }
+.grid { display: grid; gap: 16px; margin-block: clamp(24px, 4vw, 32px); }
+.card h3 { margin-bottom: 6px; line-height: 1.3; }
+.tips { margin-block: clamp(24px, 4vw, 32px); padding: clamp(16px, 3vw, 24px); border-radius: 8px; font-size: 15px; line-height: 1.6; }
+.tips h2 { margin-bottom: 8px; font-size: 18px; }
 .tips ul { margin: 0; padding-left: 20px; }
-.tips code { background: rgba(0,0,0,.07); padding: 1px 5px; border-radius: 4px; }
+.tips li + li { margin-top: 4px; }
+.tips code { background: rgba(0, 0, 0, 0.07); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
 
 /* Sanford-style host: navy and red, busy */
-.navy body, body.navy { background: #f2f2f2; color: #1a1a1a; }
-.navy header { background: #0b2341; color: #fff; }
-.navy .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-.navy .logo { font-size: 26px; font-weight: bold; letter-spacing: .5px; }
-.navy .logo small { display: block; font-size: 13px; font-weight: normal; opacity: .8; letter-spacing: 2px; }
+body.navy { background: #f2f2f2; color: #1a1a1a; }
+/* The header stays at the top while the page scrolls; the widget (z-index near the maximum) still sits above it. */
+.navy header { position: sticky; top: 0; z-index: 10; background: #0b2341; color: #fff; box-shadow: 0 2px 12px rgba(11, 35, 65, 0.25); }
+.navy .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: clamp(10px, 1.6vw, 16px); }
+.navy .logo { font-size: clamp(17px, 1.6vw, 20px); font-weight: bold; letter-spacing: 0.5px; line-height: 1.2; }
+.navy .logo small { display: block; margin-top: 2px; font-size: 11px; font-weight: normal; opacity: 0.8; letter-spacing: 1.5px; }
 .navy nav { background: #a6192e; }
-.navy nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 12px 0; font-family: system-ui, sans-serif; font-weight: 600; font-size: 15px; color: #fff; flex-wrap: wrap; }
-.navy .hero { background: linear-gradient(120deg, #0b2341 0%, #1d4f86 100%); color: #fff; padding: 72px 0; }
-.navy .hero h1 { font-size: 44px; margin: 0 0 12px; }
-.navy .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 32px 0; }
-.navy .card { background: #fff; border-top: 4px solid #a6192e; padding: 20px; }
-.navy .card h3 { margin: 0 0 6px; color: #0b2341; }
+.navy nav { color: #fff; font-weight: 600; }
+.navy .menu { list-style: none; display: flex; flex-wrap: wrap; gap: 6px clamp(18px, 2.5vw, 28px); margin: 0; padding: 10px 0; font-size: clamp(14px, 1.3vw, 15px); }
+/* Menu button: only on phones (see the 600px rule). The three bars turn into an × when open. */
+.menu-toggle { display: none; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.menu-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.burger, .burger::before, .burger::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s; }
+.burger { position: relative; }
+.burger::before, .burger::after { content: ''; position: absolute; left: 0; }
+.burger::before { transform: translateY(-6px); }
+.burger::after { transform: translateY(6px); }
+[aria-expanded='true'] .burger { background: transparent; }
+[aria-expanded='true'] .burger::before { transform: rotate(45deg); }
+[aria-expanded='true'] .burger::after { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .burger, .burger::before, .burger::after { transition: none; }
+}
+.navy .hero { background: linear-gradient(120deg, #0b2341 0%, #1d4f86 100%); color: #fff; padding-block: clamp(40px, 7vw, 72px); }
+.navy .hero h1 { margin-bottom: 12px; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.15; }
+.navy .hero p { font-size: clamp(15px, 1.6vw, 17px); }
+.navy .card { background: #fff; border-top: 4px solid #a6192e; padding: clamp(16px, 2vw, 20px); }
+.navy .card h3 { color: #0b2341; }
 .navy .tips { background: #fff; border: 1px solid #ccd; }
-.navy footer { background: #0b2341; color: #cdd6e4; padding: 32px 0 120px; margin-top: 40px; font-family: system-ui, sans-serif; font-size: 14px; }
-/* Fixed red bar in the bottom-right corner, like the one on Sanford's site. Bolt's launcher is offset above it. */
-.search-all { position: fixed; right: 24px; bottom: 16px; background: #a6192e; color: #fff; font: 600 15px system-ui, sans-serif; padding: 16px 28px; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 50; }
+.navy footer { margin-top: 40px; padding-block: 32px 104px; background: #0b2341; color: #cdd6e4; font-size: 14px; }
 
-/* Pale, low-colour host */
-body.pale { background: #fbfaf7; color: #3b3a36; font-family: system-ui, sans-serif; }
-.pale header { border-bottom: 1px solid #e6e3dc; padding: 22px 0; }
-.pale .logo { font-weight: 600; font-size: 20px; color: #4b4a45; }
-.pale nav ul { list-style: none; display: flex; gap: 22px; padding: 0; margin: 12px 0 0; color: #77756e; font-size: 15px; flex-wrap: wrap; }
-.pale .hero { padding: 64px 0 24px; }
-.pale .hero h1 { font-weight: 500; font-size: 38px; margin: 0 0 8px; color: #2f2e2b; }
-.pale .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0; }
-.pale .card { border: 1px solid #e6e3dc; background: #fff; padding: 18px; border-radius: 6px; }
-.pale .card h3 { margin: 0 0 4px; font-weight: 600; }
-.pale .tips { background: #f3f1ec; }
-.pale footer { border-top: 1px solid #e6e3dc; padding: 28px 0 100px; color: #77756e; font-size: 14px; margin-top: 40px; }
+/* Demo-only tools in the header, beside the logo: the widget theme toggle (src/demo/themeSwitcher.ts) and the GitHub link.
+   Light on the navy header: label 10.8:1, unselected options 11.1:1, selected option navy on white 15.8:1. */
+.header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.theme-switcher { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; color: #fff; }
+.theme-label { color: #cdd6e4; white-space: nowrap; }
+.github { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; transition: background 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.github:hover { background: rgba(255, 255, 255, 0.12); transform: rotate(-8deg) scale(1.08); }
+.github:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Toggle: the options share the width equally; a white thumb slides under the chosen one (--i of --n, set by the script). */
+.toggle { position: relative; display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.toggle::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n, 2)); border-radius: 999px; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.toggle label { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 16px; border-radius: 999px; white-space: nowrap; cursor: pointer; transition: color 0.25s; }
+.toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.toggle label:has(input:checked) { color: #0b2341; }
+.toggle label:not(:has(input:checked)):hover { color: #cdd6e4; }
+.toggle label:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .toggle::before, .toggle label { transition: none; }
+}
 
+/* Card grids: 4, then 2, then 1 column, so a row never ends with a single orphan card */
+.navy .grid { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 960px) {
+  .navy .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .navy .grid { grid-template-columns: 1fr; }
+}
+
+/* Phones: a compact sticky header. Logo and GitHub on the first row, the theme toggle below, and the nav behind a
+   Menu button. */
 @media (max-width: 600px) {
-  .navy .hero h1, .pale .hero h1 { font-size: 30px; }
-  .navy nav ul { gap: 14px; font-size: 14px; }
-  .search-all { right: 12px; left: 12px; text-align: center; }
+  .navy .logo small { display: none; }
+  .header-tools { display: contents; }
+  .theme-switcher { order: 1; flex-basis: 100%; }
+  .toggle label { min-height: 44px; padding: 0 12px; }
+  .github { margin-right: -10px; } /* the icon lines up with the content edge; the 44px target extends past it */
+  .menu-toggle { display: flex; }
+  .navy .menu { display: none; flex-direction: column; gap: 0; padding: 0 0 8px; font-size: 16px; }
+  .menu-toggle[aria-expanded='true'] + .menu { display: flex; }
+  .navy .menu li { display: flex; align-items: center; min-height: 44px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
 }

@@ -1,0 +1,109 @@
+.launcher-wrap {
+  position: fixed;
+  bottom: var(--bolt-y);
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  .side-right & {
+    right: var(--bolt-x);
+    align-items: flex-end;
+  }
+
+  .side-left & {
+    left: var(--bolt-x);
+    align-items: flex-start;
+  }
+}
+
+.launcher {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bolt-icon);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s var(--ease), background 0.15s;
+
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background: var(--accent-ink);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus-visible {
+    box-shadow: var(--shadow), var(--ring);
+  }
+}
+
+.unread {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--action);
+  border: 2px solid #fff;
+}
+
+.nudge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  animation: pop 0.25s var(--ease);
+
+  // Arrow pointing down at the centre of the 64px launcher below.
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    width: 12px;
+    height: 12px;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-bottom-right-radius: 3px;
+    transform: rotate(45deg);
+
+    .side-right & {
+      right: 26px;
+    }
+
+    .side-left & {
+      left: 26px;
+    }
+  }
+}
+
+.nudge-text {
+  padding: 14px 4px 14px 22px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nudge-x {
+  margin-right: 4px;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+}

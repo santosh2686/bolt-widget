@@ -1,0 +1,83 @@
+.welcome {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  &.small > .composer-wrap {
+    padding: 12px 12px 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.welcome-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 10px;
+  background: var(--surface-2);
+
+  .large & {
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 24px 84px; /* Figma: content sits 60px above centre */
+    text-align: center;
+    background: var(--surface);
+
+    > :not(.mark) {
+      width: 100%;
+      max-width: 580px;
+    }
+  }
+}
+
+.greeting-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 6px;
+
+  .large & {
+    gap: 4px;
+    padding: 0;
+  }
+}
+
+.starters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+
+  .large & {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.starter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--lavender);
+
+    .tile {
+      background: var(--surface);
+    }
+  }
+}

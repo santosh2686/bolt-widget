@@ -1,0 +1,77 @@
+// Single line: the Figma "Search chats" field. Multiline: the Figma "Message input".
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+
+  &:focus-within {
+    box-shadow: var(--ring);
+  }
+
+  > .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+
+    &::placeholder {
+      color: var(--muted);
+    }
+
+    &:focus-visible {
+      box-shadow: none; /* the field shows the ring */
+    }
+  }
+
+  input.field__input {
+    height: 42px;
+
+    .mobile & {
+      height: 44px;
+    }
+  }
+
+  &--multiline {
+    align-items: flex-end;
+    min-height: 52px;
+    padding: 5px 5px 5px 16px;
+    border-radius: 12px;
+    text-align: left;
+
+    textarea.field__input {
+      resize: none;
+      padding: 9px 0;
+      line-height: 22px;
+      max-height: 132px; /* 6 lines, then it scrolls */
+      overflow-y: auto;
+
+      &::placeholder {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mobile & {
+        font-size: 16px; /* 16px+ stops iOS zooming in on focus */
+        padding: 11px 0; /* 44px touch target */
+      }
+    }
+  }
+
+  &.is-highlighted {
+    border-color: var(--accent);
+    background: var(--lavender);
+  }
+}

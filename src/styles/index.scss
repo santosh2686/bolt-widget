@@ -1,0 +1,34 @@
+// The widget's whole stylesheet, injected into its shadow root by embed.tsx.
+// Order matters: base first, then primitives, then the features that adjust them.
+@use 'base';
+
+@use '../components/Icon/style' as icon;
+@use '../components/Text/style' as text;
+@use '../components/Button/style' as button;
+@use '../components/IconButton/style' as icon-button;
+@use '../components/ExternalLink/style' as external-link;
+@use '../components/Chip/style' as chip;
+@use '../components/Card/style' as card;
+@use '../components/Mark/style' as mark;
+@use '../components/Tile/style' as tile;
+@use '../components/Timestamp/style' as timestamp;
+@use '../components/RichText/style' as rich-text;
+@use '../components/TextField/style' as text-field;
+
+@use '../features/Launcher/style' as launcher;
+@use '../App/style' as app;
+@use '../features/PanelHeader/style' as panel-header;
+@use '../features/Brand/style' as brand;
+@use '../features/Sidebar/style' as sidebar;
+@use '../features/History/style' as history;
+@use '../features/Welcome/style' as welcome;
+@use '../features/Conversation/style' as conversation;
+@use '../features/Message/style' as message;
+@use '../features/Answer/style' as answer;
+@use '../features/LinkList/style' as link-list;
+@use '../features/ContactCard/style' as contact-card;
+@use '../features/Sources/style' as sources;
+@use '../features/AnswerActions/style' as answer-actions;
+@use '../features/Composer/style' as composer;
+
+@use 'motion'; // last: "My version" motion layers on top of everything above

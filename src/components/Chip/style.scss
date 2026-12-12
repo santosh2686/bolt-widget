@@ -1,0 +1,72 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+// Figma link chip: tint pill, accent label, 40px tall
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid var(--lavender);
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  text-decoration: none;
+
+  .mobile & {
+    min-height: 44px;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  &.is-selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+
+    .icon {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  &:disabled:not(.is-selected) {
+    opacity: 0.55;
+  }
+
+  &--outline {
+    background: var(--surface);
+    border-color: var(--edge);
+    color: var(--ink);
+  }
+
+  &--sm {
+    min-height: 32px;
+    padding: 4px 12px;
+  }
+
+  // link chip
+  &[href] {
+    gap: 8px;
+    padding: 0 12px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    .ext {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+    }
+  }
+}

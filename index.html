@@ -4,15 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Bolt widget demo – City of Sanford (mock host page)</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="/demo.css" />
   </head>
   <body class="navy" data-bolt-jurisdiction="sanford">
     <header>
       <div class="wrap top">
         <div class="logo">CITY OF SANFORD <small>FLORIDA · DEMO HOST PAGE</small></div>
-        <a href="/maple-ridge.html" style="font-family: system-ui; font-size: 14px">See the Maple Ridge theme →</a>
+        <div class="header-tools">
+          <!-- the widget theme toggle is inserted here by src/demo/themeSwitcher.ts -->
+          <a class="github" href="https://github.com/santosh2686/bolt-widget" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub (opens in a new tab)">
+            <svg viewBox="0 0 16 16" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+        </div>
       </div>
-      <nav><ul class="wrap"><li>Residents</li><li>Business</li><li>Government</li><li>Departments</li><li>How Do I…</li></ul></nav>
+      <nav aria-label="Main">
+        <div class="wrap">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span>Menu</button>
+          <ul id="site-menu" class="menu"><li>Residents</li><li>Business</li><li>Government</li><li>Departments</li><li>How Do I…</li></ul>
+        </div>
+      </nav>
     </header>
     <section class="hero">
       <div class="wrap">
@@ -38,7 +49,7 @@
       </div>
     </main>
     <footer><div class="wrap">Demo page. Answers, phone numbers and source details are mock data.</div></footer>
-    <div class="search-all">Search All ▸</div>
+    <script type="module" src="/src/demo/index.ts"></script>
     <script type="module" src="/src/embed.tsx"></script>
   </body>
 </html>
