@@ -31,4 +31,5 @@
 @use '../features/AnswerActions/style' as answer-actions;
 @use '../features/Composer/style' as composer;
 
+@use 'blitz'; // "My version" brand chrome: dark header and sidebar, lime gradients, pills
 @use 'motion'; // last: "My version" motion layers on top of everything above

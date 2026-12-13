@@ -1,8 +1,10 @@
 // Entry for the demo host pages (not part of bolt.js).
+import { mountModeSwitcher } from './modeSwitcher';
 import { mountThemeSwitcher } from './themeSwitcher';
 
 const config = document.querySelector<HTMLElement>('[data-bolt-jurisdiction]');
-if (config) mountThemeSwitcher(config, document.querySelector<HTMLElement>('.header-tools') ?? document.body);
+const tools = document.querySelector<HTMLElement>('.header-tools') ?? document.body;
+if (config) (mountModeSwitcher(config, tools), mountThemeSwitcher(config, tools)); // theme toggle first, then the mode button
 
 // Host page nav: on phones the links fold behind a Menu button (styles in public/demo.css).
 const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');

@@ -185,7 +185,7 @@ $in: cubic-bezier(0.4, 0, 1, 1);
       i {
         height: 9px;
         border-radius: 6px;
-        background: linear-gradient(90deg, var(--lavender) 25%, #fff 50%, var(--lavender) 75%) 0 0 / 200% 100%;
+        background: linear-gradient(90deg, var(--lavender) 25%, var(--surface) 50%, var(--lavender) 75%) 0 0 / 200% 100%;
         animation: m-shimmer 1.4s linear infinite;
       }
 

@@ -66,6 +66,15 @@ describe('App', () => {
     expect(container.querySelector('.bolt')).toHaveClass('theme-custom');
   });
 
+  it('uses the host colour mode, else the device setting (light here)', () => {
+    const { container, rerender } = render(<App j={j} />);
+    expect(container.querySelector('.bolt')).not.toHaveClass('mode-dark');
+    rerender(<App j={j} mode="dark" />);
+    expect(container.querySelector('.bolt')).toHaveClass('mode-dark');
+    rerender(<App j={j} mode="light" />);
+    expect(container.querySelector('.bolt')).not.toHaveClass('mode-dark');
+  });
+
   it('Escape minimises and brings back the launcher', async () => {
     const dialog = await open();
     await userEvent.click(screen.getByRole('textbox', { name: 'Ask Bolt a question' }));

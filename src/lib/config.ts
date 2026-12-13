@@ -5,6 +5,10 @@ export const themes = { figma: 'Figma', custom: 'My version' } as const;
 export type Theme = keyof typeof themes;
 export const isTheme = (t: string | undefined): t is Theme => !!t && t in themes;
 
+// Light or dark, picked with data-bolt-mode on the host page. Without it the widget follows the device setting.
+export type Mode = 'light' | 'dark';
+export const isMode = (m: string | undefined): m is Mode => m === 'light' || m === 'dark';
+
 // Per-jurisdiction settings. Everything else (layout, components, motion) is fixed.
 export const jurisdictions: Record<string, Jurisdiction> = {
   sanford: {

@@ -1,0 +1,74 @@
+// "My version" chrome, after blitzpermits.ai: a dark night-sky header (small and mobile) and sidebar (large),
+// lime gradient pills for actions, and the lime bolt mark. Colours come from the .theme-custom tokens in base.scss.
+.bolt.theme-custom {
+  // Dark areas re-point the tokens, so the header and sidebar components need no changes of their own.
+  .panel:not(.large) .head,
+  .sidebar {
+    --ink: #fff;
+    --muted: #c9c3e3; /* 12:1 on --night */
+    --accent: var(--action); /* lime icons and active rows */
+    --accent-ink: var(--action);
+    --lavender: rgba(255, 255, 255, 0.08); /* hover */
+    --lavender-2: rgba(255, 255, 255, 0.16); /* pressed */
+    --line: rgba(255, 255, 255, 0.12);
+    --surface-2: rgba(255, 255, 255, 0.06);
+    --edge: rgba(255, 255, 255, 0.5);
+    --surface: rgba(255, 255, 255, 0.08); /* the search field */
+    --ring: 0 0 0 2px var(--night), 0 0 0 4px var(--action);
+
+    color: var(--ink);
+    background:
+      radial-gradient(120% 160% at 0% 0%, rgba(84, 61, 163, 0.55), transparent 60%),
+      radial-gradient(90% 140% at 100% 100%, rgba(69, 31, 223, 0.25), transparent 60%),
+      var(--night);
+    border-color: transparent;
+  }
+
+  .head .brand .text--muted {
+    color: var(--teal);
+  }
+
+  // The delete question stays a light box inside the dark sidebar (in dark mode the sidebar's tokens already fit).
+  &:not(.mode-dark) .sidebar .hrow.confirm {
+    --ink: #14152b;
+    --muted: #5d5872;
+    --edge: #8a85a3;
+    --surface: #fff;
+    --ring: 0 0 0 2px #fff, 0 0 0 4px #543da3;
+
+    color: var(--ink);
+  }
+
+  // Lime gradient: launcher, bolt mark, primary buttons, Send. Dark ink on it, in every area.
+  .launcher,
+  .mark,
+  .btn--primary,
+  .icon-btn--primary:not(:disabled) {
+    background: var(--lime-grad);
+    color: #14152b;
+  }
+
+  .launcher:hover,
+  .btn--primary:hover,
+  .icon-btn--primary:hover:not(:disabled) {
+    background: var(--lime-grad);
+    filter: brightness(1.06) saturate(1.1);
+  }
+
+  .launcher {
+    box-shadow: 0 10px 28px rgba(136, 164, 5, 0.35), var(--shadow-sm);
+
+    &:focus-visible {
+      box-shadow: 0 10px 28px rgba(136, 164, 5, 0.35), var(--ring);
+    }
+  }
+
+  .unread {
+    background: var(--accent);
+  }
+
+  // Pills, as on the site
+  .btn--primary {
+    border-radius: 999px;
+  }
+}

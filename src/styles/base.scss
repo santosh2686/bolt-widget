@@ -4,15 +4,17 @@
 }
 
 .bolt {
-  /* Tokens. --accent is the only per-jurisdiction colour; every other colour derives from it or is fixed. */
+  /* Tokens. --brand is the only per-jurisdiction colour; every other colour derives from it or is fixed. */
   /* Values from the Figma "Brand UI" styles (Bolt UI 11dec). */
-  --accent: #543da3; /* Brand/Purple */
+  --brand: #543da3; /* Brand/Purple: fills with white on them (launcher, mark, your messages, selected chip) */
+  --accent: var(--brand); /* text, icons and edges; lightened in dark mode */
   --accent-ink: var(--accent); /* text on tint; the accent must pass 4.5:1 on its tint */
   --lavender: #f1edfb; /* Purple/Tint */
   --lavender-2: color-mix(in srgb, var(--accent) 16%, white); /* hover / pressed */
   --action: #cfea4b; /* Brand/Lightning: primary buttons, Send */
   --bolt-icon: var(--action); /* the bolt on the launcher and in the mark */
   --action-hover: #bfdb36;
+  --on-action: #1c1824; /* text and icons on lime, in both modes */
   --ink: #1c1824; /* Neutral/Ink */
   --muted: #625d6d; /* Neutral/Secondary */
   --line: #ded9e8; /* Neutral/Border */
@@ -20,6 +22,11 @@
   --surface: #ffffff;
   --surface-2: #f8f7fb; /* Neutral/Page */
   --danger: #b42318;
+  --danger-ink: var(--danger); /* danger as text */
+  --danger-bg: #fff4f2;
+  --warn-bg: #fff7ed;
+  --warn-line: #f3c48b;
+  --warn-ink: #9a4b00;
   --radius: 20px;
   --radius-sm: 10px;
   --shadow: 0 10px 32px rgba(33, 20, 61, 0.16);
@@ -36,25 +43,71 @@
   /* Themes, chosen with data-bolt-theme on the host page. Figma is the default above; each theme only overrides tokens.
      A jurisdiction's own accent still wins (it is set inline), and .custom-accent below derives its tint. */
   &.theme-custom {
-    --accent: #204060; /* navy: 10.7:1 on white, 9.3:1 on its tint */
-    --lavender: color-mix(in srgb, var(--accent) 8%, white);
-    --action: #ffb020; /* amber: ink on it 9.8:1 */
-    --bolt-icon: #fff; /* white bolt on navy: 10.7:1 */
-    --action-hover: #f59e0b;
+    /* "My version": the blitzpermits.ai brand. Purple and lime as on the site, Outfit standing in for Geomanist (licensed).
+       The dark header, sidebar, gradients and pills are in styles/blitz.scss. */
+    /* --brand stays the Figma purple, which is also the Blitz purple: 8.2:1 on white */
+    --lavender: #f1edfb;
+    --action: #cfea4b; /* Blitz lime */
+    --action-hover: #bfdb36;
+    --bolt-icon: #14152b; /* dark bolt on lime, as in the Blitz logo */
     --ink: #14152b;
-    --muted: #575c72; /* 6.6:1 on white, 5.8:1 on the tint */
-    --line: #e2e4f0;
-    --edge: #868aa0; /* 3.4:1 on white */
-    --surface-2: #f5f6fb;
+    --muted: #5d5872; /* 6.8:1 on white */
+    --line: #e4e0ef;
+    --edge: #8a85a3; /* 3.5:1 on white */
+    --surface-2: #f6f4fb;
+    --night: #080214; /* the site's section background */
+    --teal: #88c9d4; /* the site's highlight; on --night only (11:1) */
+    --lime-grad: linear-gradient(269deg, #88a405 -19.58%, #ceea4a 94.13%); /* the site's buttons */
     --radius: 24px;
     --radius-sm: 12px;
-    --shadow: 0 16px 40px rgba(20, 21, 43, 0.18);
-    --shadow-sm: 0 2px 12px rgba(20, 21, 43, 0.07);
+    --shadow: 0 18px 48px rgba(8, 2, 20, 0.28);
+    --shadow-sm: 0 2px 12px rgba(8, 2, 20, 0.08);
+    --font: Outfit, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  /* Dark mode (.mode-dark, from data-bolt-mode or the device setting). Fills keep --brand with white on them;
+     text and icons use a lightened --accent. Every pair below passes AA: ink 15.5:1, muted 7.7:1 (6.5:1 on the tint),
+     accent 8:1 (6.7:1 on the tint), field edges 4:1, warning text 9.1:1, white on the Delete button 4.8:1. */
+  &.mode-dark {
+    color-scheme: dark; /* native scrollbars and form controls */
+    --accent: color-mix(in srgb, var(--brand) 45%, white);
+    --surface: #1a1722;
+    --surface-2: #13111a;
+    --ink: #f1eff6;
+    --muted: #aea8bd;
+    --line: #322d3f;
+    --edge: #7a7490;
+    --lavender: #2a2340;
+    --lavender-2: #382e55;
+    --danger: #d92d20;
+    --danger-ink: #ff8a80; /* 7.7:1 */
+    --danger-bg: #2d1618;
+    --warn-bg: #2b1f0e;
+    --warn-line: #7c5216;
+    --warn-ink: #f5b867;
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  /* My version in the dark: the panel takes on the site's night sky (ink 17:1, muted 9.1:1, accent 8.6:1, edges 3.8:1) */
+  &.theme-custom.mode-dark {
+    --surface: #120b24;
+    --surface-2: var(--night);
+    --ink: #f3f1fa;
+    --muted: #b5afcf;
+    --line: #2b2347;
+    --edge: #716a93;
+    --lavender: #211843;
+    --lavender-2: #2e2259;
   }
 
   &.custom-accent {
     /* the Figma tint is tuned for the default purple; other accents get a derived one */
     --lavender: color-mix(in srgb, var(--accent) 9%, white);
+
+    &.mode-dark {
+      --lavender: color-mix(in srgb, var(--brand) 25%, var(--surface));
+    }
   }
 
   *,

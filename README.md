@@ -4,7 +4,7 @@ An embeddable AI assistant widget for city and county websites, built from the *
 
 **Demo pages**
 
-- `/` – City of Sanford on a busy navy-and-red host page. The toggle in the header, beside the logo, switches the widget between the two themes; the GitHub icon links to this repository. The header is sticky, and on phones its nav folds behind a Menu button.
+- `/` – City of Sanford on a busy navy-and-red host page. The toggle in the header, beside the logo, switches the widget between the two themes, the sun/moon button switches light and dark mode (widget and page), and the GitHub icon links to this repository. The header is sticky, and on phones its nav folds behind a Menu button.
 
 ## Run it
 
@@ -29,7 +29,7 @@ First run of the browser tests: `npx playwright install chromium`. They start th
 
 The widget mounts inside a **Shadow DOM**, so host-site CSS can't break it and its CSS can't leak out.
 
-Optional: add `data-bolt-theme="custom"` to the same element to use the alternative theme (default `figma`). Changing the attribute later re-themes the open widget. The demo pages have a **Widget theme** switcher in a bar at the top of the page that sets it and remembers the choice.
+Optional: add `data-bolt-theme="custom"` to the same element to use the alternative theme (default `figma`). Add `data-bolt-mode="light"` or `"dark"` to pick the colour mode; without it the widget follows the device setting (`prefers-color-scheme`). Changing either attribute later re-themes the open widget. The demo page's header has a **Widget theme** toggle and a light/dark button that set them and remember the choice; the page itself starts from the device setting.
 
 ## Try these
 
@@ -48,7 +48,7 @@ Optional: add `data-bolt-theme="custom"` to the same element to use the alternat
 
 ```
 src/
-  embed.tsx            mounts the widget in a Shadow DOM, reads data-bolt-jurisdiction and data-bolt-theme
+  embed.tsx            mounts the widget in a Shadow DOM, reads data-bolt-jurisdiction, data-bolt-theme and data-bolt-mode
   demo/                demo host pages only (not in bolt.js): the Widget theme switcher
   types.ts             Answer structure, API events, messages
   App/                 the widget shell: launcher, panel sizes, focus trap, send/stop/retry
@@ -91,6 +91,7 @@ src/
     cx.ts              class-name joiner
   styles/
     base.scss          tokens, resets, focus ring, keyframes, reduced motion
+    blitz.scss         "My version" brand chrome (dark header and sidebar, lime gradients, pills)
     motion.scss        "My version" motion, scoped to .theme-custom
     index.scss         imports base, then every component and feature style.scss in cascade order
   test/                Vitest setup (jsdom, jest-dom matchers) and shared fixtures
@@ -125,8 +126,9 @@ Inline markup inside text: `[label](https://…)`, `{tel:407-555-0100}`, `{mail:
 | Topic | Decision |
 | --- | --- |
 | Launcher / naming | Purple circle with the lime bolt mark (Figma). Header "Bolt / *City of Sanford assistant*" |
-| Visuals | Colours, type, spacing, radii, shadows and icons follow the Figma "Brand UI" styles. Exceptions: form-field edges use a darker grey than the Figma border so they reach 3:1; all text uses Montserrat (headings included), loaded from Google Fonts into the host page |
-| Themes | **Figma** (default) and **My version**: navy `#204060` with a white bolt, amber primary actions `#FFB020`, cooler neutrals, softer 24px radius, deeper shadows. A theme only overrides tokens in `styles/base.scss`, so every component follows. A jurisdiction's own accent still wins over the theme's. All pairs checked for AA: navy on white 10.7:1, navy on its tint 9.3:1, white bolt on navy 10.7:1, ink on amber 9.8:1, muted text 6.6:1 (5.8:1 on the tint), field edges 3.4:1 |
+| Visuals | Colours, type, spacing, radii, shadows and icons follow the Figma "Brand UI" styles. Exceptions: form-field edges use a darker grey than the Figma border so they reach 3:1; all text uses Montserrat (headings included), or Outfit in My version, loaded from Google Fonts into the host page |
+| Themes | **Figma** (default) and **My version**, which follows the blitzpermits.ai brand: purple `#543DA3` and lime, a dark night-sky header (`#080214`, small panel and phone) and sidebar (large panel) with teal subtitle, lime gradient pills for the launcher, bolt mark, New chat and Send (dark bolt and text on them), Outfit instead of the site's licensed Geomanist, 24px radius and deeper shadows. Tokens are in `styles/base.scss`; the dark areas re-point the same tokens in `styles/blitz.scss`, so the components need no changes. A jurisdiction's own accent still wins over the theme's. AA checked: purple on white 8.2:1 (7.1:1 on its tint), ink on lime 13.2:1 (6.3:1 at the gradient’s dark end), white on night 20.4:1, lime icons on night 15.1:1, muted text on night 12:1, teal on night 11:1, muted text on white 6.8:1, field edges 3.5:1 |
+| Dark mode | Both themes have one. `.mode-dark` only overrides tokens (`styles/base.scss`): fills such as the launcher, mark and your messages keep the brand purple with white on them (`--brand`), while text and icons use a lightened purple (`--accent`). My version's panel takes on the site's night sky. Every fixed colour that was left (warning notice, delete box, skeleton shimmer, unread dot) is now a token. AA checked, and axe scans every state in both modes: Figma dark ink 15.5:1, muted 7.7:1, accent 8:1, field edges 4:1; My version dark ink 17:1, muted 9.1:1, accent 8.6:1, edges 3.8:1; error text 7.7:1; white on Delete 4.8:1 |
 | Motion | **Both themes:** the panel animates in and out (it stays on screen until its exit ends, then focus returns to the launcher) and animates between small and large (the box moves from its old size to its new one while the content fades in). **My version** adds the rest, all in `styles/motion.scss`: launcher spring and ripple, springy nudge, panel growing from the launcher corner (zoom for large, slide-up sheet on phones), Chats sliding in, staggered starters, chips and sources, questions popping up, answers rising block by block as they stream, shimmering placeholder lines while Bolt works, popping copy and thumbs, a ready-to-send pop and a listening ripple. Only messages that arrive live animate: reopening, switching views or opening an old chat shows them still. Entrances last at most 500 ms; nothing waits on an animation to take input |
 | Nudge | Shows 1.5 s after each page load while the panel is closed. Opening the widget hides it on that page; its × hides it for the rest of the browser session |
 | Window controls | Small: Chats, Expand, Close, as in the Figma (Esc minimises). Large: Collapse, Minimise, Close; Collapse is added to the Figma set so you can return to the small panel. Mobile: Chats, Minimise, Close |

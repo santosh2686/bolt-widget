@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import type { BotMsg, Jurisdiction, UserMsg } from '../types';
-import type { Theme } from '../lib/config';
+import type { Mode, Theme } from '../lib/config';
 import { load, reducer, save, uid } from '../lib/store';
 import { ask } from '../lib/mockApi';
 import { plainInline } from '../lib/inline';
@@ -22,7 +22,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 
 const FOCUSABLE = 'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-export function App({ j, theme = 'figma' }: { j: Jurisdiction; theme?: Theme }) {
+export function App({ j, theme = 'figma', mode }: { j: Jurisdiction; theme?: Theme; mode?: Mode }) {
   const [state, dispatch] = useReducer(reducer, j.id, load);
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false); // panel stays mounted after first open, so minimise keeps scroll
@@ -36,6 +36,8 @@ export function App({ j, theme = 'figma' }: { j: Jurisdiction; theme?: Theme }) 
   const resizeFrom = useRef<DOMRect | null>(null);
   // Full screen on phones, and on short windows such as a laptop at 200% zoom or a phone in landscape.
   const mobile = useMedia('(max-width: 480px), (max-height: 500px)');
+  const osDark = useMedia('(prefers-color-scheme: dark)');
+  const dark = mode ? mode === 'dark' : osDark; // the host's choice, else the device setting
   const ctrl = useRef<AbortController | null>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -261,11 +263,11 @@ export function App({ j, theme = 'figma' }: { j: Jurisdiction; theme?: Theme }) 
   const vars = {
     '--bolt-x': `${j.offset.x}px`,
     '--bolt-y': `${j.offset.y}px`,
-    ...(j.accent ? { '--accent': j.accent } : {}),
+    ...(j.accent ? { '--brand': j.accent } : {}),
   } as CSSProperties;
 
   return (
-    <div className={cx('bolt', `side-${j.position === 'left' ? 'left' : 'right'}`, theme !== 'figma' && `theme-${theme}`, j.accent && 'custom-accent')} style={vars}>
+    <div className={cx('bolt', `side-${j.position === 'left' ? 'left' : 'right'}`, theme !== 'figma' && `theme-${theme}`, dark && 'mode-dark', j.accent && 'custom-accent')} style={vars}>
       <div className="sr" aria-live="polite" aria-atomic="true">
         {announce}
       </div>

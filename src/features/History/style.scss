@@ -68,7 +68,7 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 6px 8px;
-    background: #fff4f2;
+    background: var(--danger-bg);
     border: 1px solid var(--danger);
 
     // The question never wraps: in the narrow sidebar the buttons move to a second row, aligned right.

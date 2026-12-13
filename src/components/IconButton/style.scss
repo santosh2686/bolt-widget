@@ -65,7 +65,7 @@
   /* Disabled (e.g. empty composer) keeps the Figma look: lime with an ink arrow. */
   &--primary {
     background: var(--action);
-    color: var(--ink);
+    color: var(--on-action);
 
     &:hover:not(:disabled) {
       background: var(--action-hover);
@@ -74,7 +74,7 @@
 
   &--inverse {
     background: var(--ink);
-    color: #fff;
+    color: var(--surface);
   }
 
   &__label {

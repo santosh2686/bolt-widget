@@ -24,7 +24,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--brand);
   color: var(--bolt-icon);
   box-shadow: var(--shadow);
   transition: transform 0.15s var(--ease), background 0.15s;
@@ -36,7 +36,7 @@
 
   &:hover {
     transform: translateY(-2px);
-    background: var(--accent-ink);
+    background: var(--brand);
   }
 
   &:active {
@@ -56,7 +56,7 @@
   height: 14px;
   border-radius: 50%;
   background: var(--action);
-  border: 2px solid #fff;
+  border: 2px solid var(--surface);
 }
 
 .nudge {

@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { ask, expectAccessible, load, open } from './helpers';
 
-// axe-core WCAG 2.1 AA scans of each main state, in both themes.
-for (const theme of ['figma', 'custom']) {
-  test.describe(`theme: ${theme}`, () => {
+// axe-core WCAG 2.1 AA scans of each main state, in both themes and both colour modes.
+// The demo page starts from the device setting, so the browser's colour scheme picks the mode.
+for (const [theme, colorScheme] of [['figma', 'light'], ['custom', 'light'], ['figma', 'dark'], ['custom', 'dark']] as const) {
+  test.describe(`theme: ${theme}, ${colorScheme}`, () => {
+    test.use({ colorScheme });
+
     test('launcher and nudge', async ({ page }) => {
       await load(page, { theme, nudge: true });
       await expect(page.getByRole('note')).toBeVisible();
